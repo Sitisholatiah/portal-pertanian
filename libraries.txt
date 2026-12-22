@@ -1,0 +1,6 @@
+Backend : laravel/framework ^13, laravel/tinker, league/flysystem-aws-s3-v3 ^3.0 (Supabase Storage via S3), phpunit
+Frontend: tailwindcss ^4, @tailwindcss/vite, vite, laravel-vite-plugin, alpinejs
+Font    : Fraunces, Plus Jakarta Sans (Google Fonts)
+Database: MySQL (lokal), PostgreSQL via Supabase (online)
+Hosting : Vercel (runtime vercel-php)
+Alat    : Google Stitch, Antigravity IDE, OpenCode

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Komoditas Kebun Percobaan — Institut Pertanian Banua Lestari</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-tint text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Header & Navigasi Konsisten -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">eco</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Institut Pertanian Banua Lestari</span>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kalimantan Selatan</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Beranda</a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tentang</a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Berita</a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Pengumuman</a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Program Studi</a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Fasilitas</a>
+        <a href="#" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Komoditas Kebun</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Judul Halaman -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Modul Utama · Kebun Percobaan Banjarbaru</span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Katalog Komoditas Kebun Percobaan
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Pantau varietas tanaman pangan, hortikultura tropis, dan perkebunan yang sedang dibudidayakan serta diteliti di petak kebun percobaan kampus.
+        </p>
+      </section>
+
+      <!-- Panel Filter -->
+      <section aria-label="Filter Komoditas" class="bg-surface rounded-md p-gutter-lg border border-outline-variant shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+          <!-- Kolom Cari -->
+          <div class="lg:col-span-5">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cari Komoditas</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none" style="font-size: 20px;" aria-hidden="true">search</span>
+                <input id="filter-search" type="search" placeholder="Cari nama, nama latin, atau petak..." class="w-full pl-11 pr-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary-container font-body text-body-md placeholder:text-on-surface-variant">
+              </div>
+            </label>
+          </div>
+
+          <!-- Dropdown Kategori -->
+          <div class="lg:col-span-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kategori</span>
+              <select id="filter-category" class="w-full px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary-container font-body text-body-md">
+                <option value="all">Semua Kategori</option>
+                <option value="Pangan">Pangan</option>
+                <option value="Hortikultura">Hortikultura</option>
+                <option value="Perkebunan">Perkebunan</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Dropdown Status -->
+          <div class="lg:col-span-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Status Budidaya</span>
+              <select id="filter-status" class="w-full px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary-container font-body text-body-md">
+                <option value="all">Semua Status</option>
+                <option value="Siap Panen">Siap Panen</option>
+                <option value="Masa Tanam">Masa Tanam</option>
+                <option value="Perawatan">Perawatan</option>
+                <option value="Penelitian Aktif">Penelitian Aktif</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Reset Filter -->
+          <div class="lg:col-span-1">
+            <button id="filter-reset" type="button" class="w-full px-3 py-2.5 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-primary-container font-label text-label-md transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Jumlah Hasil -->
+      <div class="flex items-center justify-between">
+        <span id="result-count" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Menampilkan 6 dari 18 komoditas</span>
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Halaman 1 dari 3</span>
+      </div>
+
+      <!-- Grid Kartu 3 Kolom -->
+      <section aria-label="Daftar Komoditas" id="commodity-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- 1. Padi Siam Unus -->
+        <article data-category="Pangan" data-status="Siap Panen" data-search="padi siam unus oryza sativa petak a-02" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="images/komoditas_padi_siam.jpg" alt="Padi Siam Unus" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Pangan</span>
+                <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+              </div>
+              <header>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Padi Siam Unus</h2>
+                <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Oryza sativa var. siam</p>
+              </header>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak A-02 · Lahan Rawa Pasang Surut</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-2">
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 2. Jeruk Banjar -->
+        <article data-category="Hortikultura" data-status="Masa Tanam" data-search="jeruk banjar citrus reticulata petak b-05" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="images/komoditas_jeruk_banjar.jpg" alt="Jeruk Banjar" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Hortikultura</span>
+                <span class="font-label text-label-sm text-on-success-container bg-success-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Masa Tanam</span>
+              </div>
+              <header>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jeruk Banjar</h2>
+                <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Citrus reticulata</p>
+              </header>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak B-05 · Kebun Buah Tropis</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-2">
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 3. Nanas Tamban -->
+        <article data-category="Hortikultura" data-status="Siap Panen" data-search="nanas tamban ananas comosus petak c-01" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="images/komoditas_nanas_tamban.jpg" alt="Nanas Tamban" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Hortikultura</span>
+                <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+              </div>
+              <header>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Nanas Tamban</h2>
+                <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Ananas comosus</p>
+              </header>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak C-01 · Lahan Gambut Dangkal</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-2">
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 4. Karet Klon PB 260 -->
+        <article data-category="Perkebunan" data-status="Penelitian Aktif" data-search="karet klon pb 260 hevea brasiliensis petak d-04" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="images/komoditas_karet_unggul.jpg" alt="Karet Klon PB 260" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Perkebunan</span>
+                <span class="font-label text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Penelitian Aktif</span>
+              </div>
+              <header>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Karet Klon PB 260</h2>
+                <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Hevea brasiliensis</p>
+              </header>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak D-04 · Blok Agroforestri</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-2">
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 5. Cabai Rawit Hiyung -->
+        <article data-category="Hortikultura" data-status="Perawatan" data-search="cabai rawit hiyung capsicum frutescens petak b-08" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="images/komoditas_cabai_rawit.jpg" alt="Cabai Rawit Hiyung" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Hortikultura</span>
+                <span class="font-label text-label-sm text-on-success-container bg-success-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Perawatan</span>
+              </div>
+              <header>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Cabai Rawit Hiyung</h2>
+                <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Capsicum frutescens</p>
+              </header>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak B-08 · Zona Sayuran Tropis</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-2">
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 6. Kelapa Dalam Banua -->
+        <article data-category="Perkebunan" data-status="Penelitian Aktif" data-search="kelapa dalam banua cocos nucifera petak d-01" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="images/komoditas_kelapa_dalam.jpg" alt="Kelapa Dalam Banua" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Perkebunan</span>
+                <span class="font-label text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Penelitian Aktif</span>
+              </div>
+              <header>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Kelapa Dalam Banua</h2>
+                <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Cocos nucifera</p>
+              </header>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak D-01 · Lahan Pesisir Rawa</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-2">
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Paginasi -->
+      <nav aria-label="Paginasi Katalog" class="flex items-center justify-center gap-gutter-sm pt-gutter-md">
+        <button type="button" disabled class="inline-flex items-center gap-1 px-4 py-2 rounded bg-surface text-on-surface-variant border border-outline-variant opacity-50 cursor-not-allowed font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">chevron_left</span>
+          <span>Sebelumnya</span>
+        </button>
+        <button type="button" aria-current="page" class="w-10 h-10 rounded bg-primary text-on-primary font-label text-label-md tabular-nums cursor-pointer" data-design-text-token="label-md">1</button>
+        <button type="button" class="w-10 h-10 rounded bg-surface text-on-surface border border-outline-variant hover:bg-primary-container font-label text-label-md tabular-nums cursor-pointer transition-colors duration-state-change" data-design-text-token="label-md">2</button>
+        <button type="button" class="w-10 h-10 rounded bg-surface text-on-surface border border-outline-variant hover:bg-primary-container font-label text-label-md tabular-nums cursor-pointer transition-colors duration-state-change" data-design-text-token="label-md">3</button>
+        <button type="button" class="inline-flex items-center gap-1 px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-primary-container font-label text-label-md cursor-pointer transition-colors duration-state-change" data-design-text-token="label-md">
+          <span>Berikutnya</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">chevron_right</span>
+        </button>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- Footer Konsisten -->
+  <footer class="bg-hijau-hutan text-on-primary pt-section-sm pb-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-secondary">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">eco</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Institut Pertanian Banua Lestari</span>
+        </div>
+        <p class="font-body text-body-md text-primary-container max-w-prose" data-design-text-token="body-md">
+          Kampus pertanian terpadu yang berdedikasi pada pengembangan ilmu agronomi lahan basah, hortikultura tropis, dan pemberdayaan petani di Kalimantan Selatan.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Alamat &amp; Kontak</h3>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+          Jl. Ahmad Yani Km. 34,5, Loktabat Selatan, Banjarbaru, Kalimantan Selatan 70714
+        </p>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+          Telepon: (0511) 477-2890 · Email: info@ipbl.ac.id
+        </p>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+          Senin–Jumat, 08.00–16.00 WITA
+        </p>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Tautan Cepat</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Komoditas Kebun Percobaan</a></li>
+          <li><a href="#" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Program Studi D3 &amp; S1</a></li>
+          <li><a href="#" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Fasilitas Kampus</a></li>
+          <li><a href="#" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Berita &amp; Pengumuman</a></li>
+          <li><a href="#" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Portal Admin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-gutter-lg pt-gutter-lg flex items-center justify-between">
+      <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">© 2026 Institut Pertanian Banua Lestari. Hak cipta dilindungi.</span>
+      <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Banjarbaru, Kalimantan Selatan</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('filter-search');
+      const categorySelect = document.getElementById('filter-category');
+      const statusSelect = document.getElementById('filter-status');
+      const resetBtn = document.getElementById('filter-reset');
+      const resultCount = document.getElementById('result-count');
+      const cards = Array.from(document.querySelectorAll('.commodity-card'));
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const cat = categorySelect.value;
+        const st = statusSelect.value;
+        let visible = 0;
+
+        cards.forEach(function (card) {
+          const matchQ = !q || card.dataset.search.includes(q);
+          const matchCat = cat === 'all' || card.dataset.category === cat;
+          const matchSt = st === 'all' || card.dataset.status === st;
+          if (matchQ && matchCat && matchSt) {
+            card.removeAttribute('hidden');
+            visible++;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        if (resultCount) {
+          resultCount.textContent = 'Menampilkan ' + visible + ' dari 18 komoditas';
+        }
+      }
+
+      [searchInput, categorySelect, statusSelect].forEach(function (el) {
+        if (el) el.addEventListener('input', applyFilters);
+        if (el) el.addEventListener('change', applyFilters);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          categorySelect.value = 'all';
+          statusSelect.value = 'all';
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

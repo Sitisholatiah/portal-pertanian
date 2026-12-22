@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Banua Lestari Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Button</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Tombol aksi interaktif untuk navigasi utama, pengiriman formulir, dan tindakan kontekstual di seluruh portal Institut Pertanian Banua Lestari.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">primary &amp; secondary</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Gunakan varian primary untuk ajakan bertindak utama pada halaman (maksimal satu per bagian) dan secondary untuk aksi pendamping.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-on-surface-variant">Primary</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Jelajahi Kebun Percobaan</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-on-surface-variant">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface text-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Program Studi</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-on-surface-variant">Accent</span>
+        <!-- COMPONENT: button-accent -->
+        <button
+          data-component-id="button-accent"
+          data-component-type="button"
+          data-component-variant="tertiary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent hover:bg-accent-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Daftar Sekarang</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary opacity-50 cursor-not-allowed"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Nonaktif</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Tombol ikon ringkas untuk menu mobile, tutup panel, atau navigasi paginasi.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Buka menu navigasi"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">with-icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Tombol dengan ikon pendamping untuk memperjelas maksud aksi seperti penyaringan katalog atau melihat detail.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">eco</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Katalog Komoditas</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

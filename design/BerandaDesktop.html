@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Institut Pertanian Banua Lestari</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-tint text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Header & Navigasi Konsisten -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">eco</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Institut Pertanian Banua Lestari</span>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kalimantan Selatan</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Beranda</a>
+        <a href="#tentang" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tentang</a>
+        <a href="#berita" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Berita</a>
+        <a href="#pengumuman" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Pengumuman</a>
+        <a href="#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Program Studi</a>
+        <a href="#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Fasilitas</a>
+        <a href="#komoditas" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Komoditas Kebun</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- 1. Hero Section -->
+    <section class="bg-surface-tint py-section-sm">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">verified</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Kampus Pertanian Tropis &amp; Lahan Basah</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Menumbuhkan Inovasi Pertanian Berkelanjutan di Bumi Banua
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Institut Pertanian Banua Lestari mencetak sarjana dan ahli madya pertanian yang memadukan riset agronomi modern dengan kearifan ekologi lahan rawa Kalimantan Selatan.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a
+              href="#komoditas"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shadow-sm whitespace-nowrap"
+            >
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Jelajahi Kebun Percobaan</span>
+            </a>
+            <!-- COMPONENT: button-secondary -->
+            <a
+              href="#program-studi"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface text-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"
+            >
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Program Studi</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-lg overflow-hidden shadow-md bg-surface border border-outline-variant">
+            <img src="images/hero_kampus_banua.jpg" alt="Kampus dan Kebun Percobaan Institut Pertanian Banua Lestari di Kalimantan Selatan" class="w-full aspect-video object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sambutan Rektor + Kotak Visi -->
+    <section id="tentang" class="bg-surface py-section-lg border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-4">
+          <div class="rounded-md overflow-hidden shadow-sm border border-outline-variant bg-surface-container-low">
+            <img src="images/rektor_portrait.jpg" alt="Prof. Dr. Ir. H. Ahmad Fauzi, M.Si., Rektor Institut Pertanian Banua Lestari" class="w-full aspect-[3/4] object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Sambutan Rektor</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Membangun Ketahanan Pangan dari Lahan Rawa dan Tropis
+            </h2>
+          </div>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            "Selamat datang di portal resmi Institut Pertanian Banua Lestari. Melalui kebun percobaan terpadu dan laboratorium agronomi, kami mendorong mahasiswa dan peneliti untuk melahirkan solusi nyata bagi petani Kalimantan Selatan dan kemandirian pangan nasional."
+          </p>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Prof. Dr. Ir. H. Ahmad Fauzi, M.Si.</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rektor Institut Pertanian Banua Lestari</span>
+          </div>
+
+          <!-- Kotak Visi -->
+          <div class="bg-surface-tint rounded-md p-gutter-lg border border-outline-variant flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">lightbulb</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Visi Institut</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Menjadi pusat unggulan pendidikan tinggi dan riset pertanian lahan basah serta hortikultura tropis yang berkelanjutan, inovatif, dan berdaya saing di tingkat nasional pada tahun 2035.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Katalog Komoditas Unggulan (4 Kartu) -->
+    <section id="komoditas" class="bg-surface-tint py-section-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Kebun Percobaan Banjarbaru</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Katalog Komoditas Unggulan</h2>
+          </div>
+          <a href="#" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span>Lihat Semua Komoditas</span>
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Kartu 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+            <div>
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="images/komoditas_padi_siam.jpg" alt="Padi Siam Unus" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Pangan</span>
+                  <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Padi Siam Unus</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Oryza sativa var. siam</p>
+                </header>
+                <div class="flex items-center gap-1.5 text-on-surface-variant">
+                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak A-02</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-2">
+              <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Kartu 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+            <div>
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="images/komoditas_jeruk_banjar.jpg" alt="Jeruk Banjar" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Hortikultura</span>
+                  <span class="font-label text-label-sm text-on-success-container bg-success-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Masa Tanam</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jeruk Banjar</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Citrus reticulata</p>
+                </header>
+                <div class="flex items-center gap-1.5 text-on-surface-variant">
+                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak B-05</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-2">
+              <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Kartu 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+            <div>
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="images/komoditas_nanas_tamban.jpg" alt="Nanas Tamban" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Hortikultura</span>
+                  <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Nanas Tamban</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Ananas comosus</p>
+                </header>
+                <div class="flex items-center gap-1.5 text-on-surface-variant">
+                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak C-01</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-2">
+              <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Kartu 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant h-full">
+            <div>
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="images/komoditas_karet_unggul.jpg" alt="Karet Unggul PB 260" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Perkebunan</span>
+                  <span class="font-label text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Penelitian Aktif</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Karet Klon PB 260</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Hevea brasiliensis</p>
+                </header>
+                <div class="flex items-center gap-1.5 text-on-surface-variant">
+                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak D-04</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-2">
+              <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Berita Terbaru (3 Kartu) + Daftar Pengumuman -->
+    <section id="berita" class="bg-surface py-section-lg border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Berita Terbaru (8 kolom) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <div class="flex items-end justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Kabar Kampus</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Berita Terbaru</h2>
+            </div>
+            <a href="#" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Semua Berita</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-low rounded-md overflow-hidden border border-outline-variant flex flex-col h-full">
+              <img src="images/berita_riset_gambut.jpg" alt="Riset Lahan Gambut Mahasiswa Agronomi" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">18 Desember 2026</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tim Riset IPBL Uji Pupuk Hayati pada Lahan Gambut Barito</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Inovasi mikroba lokal mampu meningkatkan serapan hara tanaman pangan hingga 24 persen.</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-low rounded-md overflow-hidden border border-outline-variant flex flex-col h-full">
+              <img src="images/berita_panen_raya.jpg" alt="Panen Raya Padi Siam Unus" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">12 Desember 2026</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Panen Raya Padi Siam Unus Bersama Petani Mitra</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Produktivitas petak percobaan A-02 mencapai 5,8 ton per hektar pada musim tanam kedua.</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-low rounded-md overflow-hidden border border-outline-variant flex flex-col h-full">
+              <img src="images/berita_seminar_agrotek.jpg" alt="Seminar Nasional Agroteknologi" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">5 Desember 2026</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Seminar Nasional Agroteknologi Tropis Digelar di Banjarbaru</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Lebih dari 300 akademisi dan praktisi pertanian membahas adaptasi iklim lahan basah.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Daftar Pengumuman (4 kolom) -->
+        <aside id="pengumuman" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <div class="flex items-end justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Informasi Resmi</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Pengumuman</h2>
+            </div>
+            <a href="#" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Arsip</a>
+          </div>
+
+          <div class="bg-surface-tint rounded-md p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+            <a href="#" class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant group">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">20 Desember 2026</span>
+                <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Baru</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">Jadwal Pendaftaran Mahasiswa Baru Jalur Prestasi 2027</h3>
+            </a>
+
+            <a href="#" class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant group">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">15 Desember 2026</span>
+              <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">Pengumuman Seleksi Asisten Praktikum Kebun Percobaan Semester Genap</h3>
+            </a>
+
+            <a href="#" class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant group">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">9 Desember 2026</span>
+              <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">Panggilan Proposal Hibah Penelitian Dosen Muda Banua Lestari</h3>
+            </a>
+
+            <a href="#" class="flex flex-col gap-gutter-xs group">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2 Desember 2026</span>
+              <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">Kalender Akademik &amp; Batas Pengisian KRS Semester Genap 2026/2027</h3>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. Program Studi (Kartu Jenjang D3/S1) -->
+    <section id="program-studi" class="bg-surface-tint py-section-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Pendidikan Vokasi &amp; Sarjana</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Program Studi</h2>
+          </div>
+          <a href="#" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Kurikulum Lengkap</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm border border-outline-variant hover:shadow-md hover:border-primary transition-colors duration-state-change ease-state-change h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Diploma 3</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akreditasi B</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Budidaya Tanaman Perkebunan</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Pendidikan vokasi intensif pengelolaan kebun karet, kelapa dalam, dan perkebunan berkelanjutan.</p>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm border border-outline-variant hover:shadow-md hover:border-primary transition-colors duration-state-change ease-state-change h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-md">Sarjana (S1)</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akreditasi Unggul</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Agronomi Lahan Basah</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Kajian pemuliaan tanaman pangan, manajemen tata air rawa pasang surut, dan ekologi tanah gambut.</p>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm border border-outline-variant hover:shadow-md hover:border-primary transition-colors duration-state-change ease-state-change h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-md">Sarjana (S1)</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akreditasi Baik Sekali</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Agribisnis Tropis</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Pengembangan rantai pasok komoditas lokal, koperasi tani digital, dan kewirausahaan pangan.</p>
+          </a>
+
+          <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm border border-outline-variant hover:shadow-md hover:border-primary transition-colors duration-state-change ease-state-change h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-md">Sarjana (S1)</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akreditasi Baik Sekali</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Teknologi Hasil Pertanian</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Inovasi pascapanen, pengolahan pangan fungsional, serta standardisasi mutu produk pertanian.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Fasilitas (4 Kartu Foto) -->
+    <section id="fasilitas" class="bg-surface py-section-lg border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Sarana Pembelajaran &amp; Riset</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Fasilitas Kampus</h2>
+          </div>
+          <a href="#" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Lihat Semua Fasilitas</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low rounded-md shadow-sm overflow-hidden flex flex-col border border-outline-variant h-full">
+            <img src="images/fasilitas_lab_agronomi.jpg" alt="Laboratorium Agronomi dan Kultur Jaringan" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Laboratorium Agronomi</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Analisis kesuburan tanah gambut dan kultur jaringan bibit unggul.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low rounded-md shadow-sm overflow-hidden flex flex-col border border-outline-variant h-full">
+            <img src="images/fasilitas_greenhouse.jpg" alt="Smart Greenhouse Hidroponik" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Smart Greenhouse</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Rumah kaca kendali iklim otomatis untuk riset hortikultura presisi.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low rounded-md shadow-sm overflow-hidden flex flex-col border border-outline-variant h-full">
+            <img src="images/fasilitas_kebun_percobaan.jpg" alt="Kebun Percobaan Terpadu" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kebun Percobaan 12 Ha</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Petak riset terpadu untuk tanaman pangan, buah tropis, dan perkebunan.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low rounded-md shadow-sm overflow-hidden flex flex-col border border-outline-variant h-full">
+            <img src="images/fasilitas_perpustakaan.jpg" alt="Perpustakaan dan Pusat Literasi Pertanian" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Perpustakaan &amp; Arsip Riset</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Koleksi literatur agronomi tropis dan ruang diskusi akademik nyaman.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Konsisten -->
+  <footer class="bg-hijau-hutan text-on-primary pt-section-sm pb-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-secondary">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">eco</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Institut Pertanian Banua Lestari</span>
+        </div>
+        <p class="font-body text-body-md text-primary-container max-w-prose" data-design-text-token="body-md">
+          Kampus pertanian terpadu yang berdedikasi pada pengembangan ilmu agronomi lahan basah, hortikultura tropis, dan pemberdayaan petani di Kalimantan Selatan.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Alamat &amp; Kontak</h3>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+          Jl. Ahmad Yani Km. 34,5, Loktabat Selatan, Banjarbaru, Kalimantan Selatan 70714
+        </p>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+          Telepon: (0511) 477-2890 · Email: info@ipbl.ac.id
+        </p>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+          Senin–Jumat, 08.00–16.00 WITA
+        </p>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Tautan Cepat</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#komoditas" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Komoditas Kebun Percobaan</a></li>
+          <li><a href="#program-studi" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Program Studi D3 &amp; S1</a></li>
+          <li><a href="#fasilitas" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Fasilitas Kampus</a></li>
+          <li><a href="#berita" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Berita &amp; Pengumuman</a></li>
+          <li><a href="#" class="font-body text-body-sm text-primary-container hover:text-accent" data-design-text-token="body-sm">Portal Admin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-gutter-lg pt-gutter-lg flex items-center justify-between">
+      <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">© 2026 Institut Pertanian Banua Lestari. Hak cipta dilindungi.</span>
+      <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Banjarbaru, Kalimantan Selatan</span>
+    </div>
+  </footer>
+
+</body>
+</html>

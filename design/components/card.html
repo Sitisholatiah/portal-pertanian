@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Banua Lestari Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-tint text-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Card</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Kartu modular bersudut membulat dengan bayangan halus untuk menampilkan komoditas kebun percobaan, berita kampus, program studi, dan fasilitas.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">elevated</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Kartu tampilan standar dengan latar putih di atas latar hijau muda dan bayangan halus. Cocok untuk kartu fasilitas atau ringkasan program studi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface rounded-md shadow-sm overflow-hidden flex flex-col border border-outline-variant"
+      >
+        <div class="aspect-video w-full bg-surface-container overflow-hidden">
+          <div class="w-full h-full flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-4xl" aria-hidden="true">science</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col gap-2">
+          <header>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Laboratorium Agronomi Lahan Basah</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gedung Riset Terpadu Lantai 2</p>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Fasilitas analisis tanah gambut, uji viabilitas benih, dan kultur jaringan tanaman lokal Kalimantan.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">action</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Kartu komoditas dengan label kategori, lencana status, nama lokal &amp; latin, informasi petak, serta tombol aksi detail.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-surface rounded-md shadow-sm overflow-hidden flex flex-col justify-between border border-outline-variant"
+      >
+        <div>
+          <div class="aspect-[4/3] w-full bg-surface-container relative overflow-hidden">
+            <div class="w-full h-full flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-5xl" aria-hidden="true">grass</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Pangan</span>
+              <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-3 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+            </div>
+            <header>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Padi Siam Unus</h3>
+              <p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Oryza sativa var. siam</p>
+            </header>
+            <div class="flex items-center gap-1.5 text-on-surface-variant">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">grid_on</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Petak A-02 · Lahan Rawa Pasang Surut</span>
+            </div>
+          </div>
+        </div>
+        <footer class="px-6 pb-6 pt-2">
+          <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Detail</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">interactive</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Kartu yang seluruh permukaannya dapat diklik untuk membuka artikel berita atau halaman program studi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface rounded-md shadow-sm p-6 flex flex-col gap-3 border border-outline-variant hover:shadow-md hover:border-primary transition-colors duration-state-change ease-state-change"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-primary-container bg-primary-container px-3 py-1 rounded-full" data-design-text-token="label-md">Diploma 3</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akreditasi B</span>
+        </div>
+        <header>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">D3 Budidaya Tanaman Perkebunan</h3>
+        </header>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Program vokasi yang berfokus pada praktik lapangan pengelolaan kebun karet, kelapa sawit berkelanjutan, dan kakao.</p>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

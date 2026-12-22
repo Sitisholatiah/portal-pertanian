@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Banua Lestari Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Badge</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Lencana status pertumbuhan komoditas, kategori tanaman, dan indikator pengumuman terbaru.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">status</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Gunakan status untuk menandai fase budidaya di kebun percobaan: Masa Tanam, Perawatan, Siap Panen, atau Selesai Panen.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container"
+      >
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Masa Tanam</span>
+      </span>
+
+      <!-- COMPONENT: badge-warning -->
+      <span
+        data-component-id="badge-warning"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-container text-on-accent-container"
+      >
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Siap Panen</span>
+      </span>
+
+      <!-- COMPONENT: badge-status -->
+      <span
+        data-component-id="badge-status"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant"
+      >
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Penelitian Aktif</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">numeric &amp; dot</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Penanda jumlah item atau pembaruan pengumuman baru.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-primary text-on-primary"
+      >
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+      </span>
+
+      <!-- COMPONENT: badge-dot -->
+      <span
+        data-component-id="badge-dot"
+        data-component-type="badge"
+        data-component-variant="dot"
+        role="status"
+        aria-label="Aktivitas baru"
+        class="inline-block w-2.5 h-2.5 rounded-full bg-accent"
+      ></span>
+    </div>
+  </section>
+
+</body>
+</html>

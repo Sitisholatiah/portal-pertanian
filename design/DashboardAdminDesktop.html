@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Institut Pertanian Banua Lestari</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-tint text-on-surface font-body antialiased min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Sidebar Admin (Desktop persisten, Mobile menjadi drawer) -->
+  <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 bg-hijau-hutan text-on-primary flex-col justify-between min-h-screen p-gutter-lg z-40">
+    <div class="flex flex-col gap-gutter-xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">Admin IPBL</span>
+            <span class="font-body text-label-sm text-primary-container" data-design-text-token="label-sm">Panel Pengelola</span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Tutup menu" class="lg:hidden text-on-primary p-1">
+          <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Navigasi Admin" class="flex flex-col gap-1">
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-secondary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-secondary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">newspaper</span>
+          <span>Berita &amp; Pengumuman</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">grass</span>
+          <span>Komoditas Kebun</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-secondary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">school</span>
+          <span>Program Studi</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-secondary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">science</span>
+          <span>Fasilitas</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-secondary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">settings</span>
+          <span>Pengaturan Situs</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-secondary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+          <span>Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t border-secondary flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Dr. Rahmawati</span>
+        <span class="font-body text-label-sm text-primary-container" data-design-text-token="label-sm">Admin Kebun</span>
+      </div>
+      <a href="#" aria-label="Keluar" class="text-primary-container hover:text-accent">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Konten Utama Dashboard -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Topbar -->
+    <header class="bg-surface border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-sidebar-btn" type="button" aria-label="Buka menu admin" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+        </button>
+        <h1 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Kelola Komoditas Kebun Percobaan</h1>
+      </div>
+      <a href="#form-komoditas" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+        <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+        <span>Tambah Komoditas</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Kartu Statistik -->
+      <section aria-label="Ringkasan Statistik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface rounded-md p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Komoditas</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18</span>
+          <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">4 petak siap panen</span>
+        </div>
+        <div class="bg-surface rounded-md p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Berita Terbit</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">42</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 berita bulan ini</span>
+        </div>
+        <div class="bg-surface rounded-md p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Program Studi</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Diploma · 3 Sarjana</span>
+        </div>
+        <div class="bg-surface rounded-md p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pengguna Aktif</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">12</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Admin &amp; Operator Kebun</span>
+        </div>
+      </section>
+
+      <!-- Tabel Komoditas dengan Tombol Ubah / Hapus -->
+      <section class="bg-surface rounded-md border border-outline-variant shadow-sm overflow-hidden">
+        <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Daftar Komoditas Aktif</h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Menampilkan 4 entri terbaru</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Komoditas</th>
+                <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Kategori</th>
+                <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Petak</th>
+                <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Status</th>
+                <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Padi Siam Unus</span>
+                    <span class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Oryza sativa var. siam</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pangan</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Petak A-02</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-2">
+                    <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">Ubah</button>
+                    <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Jeruk Banjar</span>
+                    <span class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Citrus reticulata</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hortikultura</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Petak B-05</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="font-label text-label-sm text-on-success-container bg-success-container px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Masa Tanam</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-2">
+                    <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">Ubah</button>
+                    <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nanas Tamban</span>
+                    <span class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Ananas comosus</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hortikultura</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Petak C-01</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-2.5 py-1 rounded-full" data-design-text-token="label-sm">Siap Panen</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-2">
+                    <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low text-primary border border-outline-variant hover:bg-primary-container font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">Ubah</button>
+                    <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Formulir Tambah / Ubah Komoditas -->
+      <section id="form-komoditas" class="bg-surface rounded-md p-gutter-xl border border-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Formulir Tambah / Ubah Komoditas</h2>
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" onsubmit="event.preventDefault();">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Komoditas</span>
+            <input type="text" placeholder="Contoh: Padi Siam Unus" class="px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Latin</span>
+            <input type="text" placeholder="Contoh: Oryza sativa var. siam" class="px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kategori</span>
+            <select class="px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary font-body text-body-md">
+              <option>Pangan</option>
+              <option>Hortikultura</option>
+              <option>Perkebunan</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Status Budidaya</span>
+            <select class="px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary font-body text-body-md">
+              <option>Masa Tanam</option>
+              <option>Perawatan</option>
+              <option>Siap Panen</option>
+              <option>Penelitian Aktif</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Lokasi Petak</span>
+            <input type="text" placeholder="Contoh: Petak A-02" class="px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Estimasi Hasil (ton/ha)</span>
+            <input type="text" placeholder="Contoh: 5,8 ton/ha" class="px-4 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+          <div class="md:col-span-2 flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+            <button type="reset" class="px-5 py-2.5 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Batal</button>
+            <button type="submit" class="px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover shadow-sm font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Simpan Komoditas</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      const sidebar = document.getElementById('admin-sidebar');
+      if (openBtn && sidebar) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'w-64', 'flex');
+        });
+      }
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

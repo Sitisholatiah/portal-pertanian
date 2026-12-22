@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+    --color-leaf-50: #f1f8ee;
+    --color-leaf-100: #dcefd5;
+    --color-leaf-200: #bddfae;
+    --color-leaf-500: #4a9a3c;
+    --color-leaf-600: #3a7e2f;
+    --color-leaf-700: #2e6326;
+    --color-leaf-900: #17361a;
+    --color-wheat-100: #fbf0d0;
+    --color-wheat-500: #d9a62e;
+}
