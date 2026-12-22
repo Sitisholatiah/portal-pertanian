@@ -53,7 +53,7 @@
         <h2 class="font-serif text-2xl font-bold text-leaf-900">Program Studi</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($programs as $p)
-                <div class="rounded-2xl bg-white p-5 shadow-sm"><span class="rounded-full bg-leaf-100 px-2 py-0.5 text-xs font-bold text-leaf-700">{{ $p->degree }}</span><h3 class="mt-2 font-semibold text-slate-900">{{ $p->name }}</h3><p class="text-xs text-slate-500">Akreditasi {{ $p->accreditation ?? '-' }}</p></div>
+                <div class="overflow-hidden rounded-2xl bg-white shadow-sm">@include('partials.thumb', ['model' => $p, 'alt' => $p->name, 'icon' => '🎓', 'class' => 'h-36'])<div class="p-5"><span class="rounded-full bg-leaf-100 px-2 py-0.5 text-xs font-bold text-leaf-700">{{ $p->degree }}</span><h3 class="mt-2 font-semibold text-slate-900">{{ $p->name }}</h3><p class="text-xs text-slate-500">Akreditasi {{ $p->accreditation ?? '-' }}</p></div></div>
             @endforeach
         </div>
     </div>

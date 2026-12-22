@@ -29,6 +29,7 @@ class ProgramController extends CrudController
             'head' => ['label' => 'Ketua program studi', 'type' => 'text'],
             'accreditation' => ['label' => 'Akreditasi', 'type' => 'text'],
             'description' => ['label' => 'Deskripsi', 'type' => 'textarea', 'rows' => 5],
+            'image' => ['label' => 'Foto (maks 2 MB)', 'type' => 'image'],
         ];
     }
 
@@ -41,6 +42,7 @@ class ProgramController extends CrudController
             'head' => ['nullable', 'string', 'max:150'],
             'accreditation' => ['nullable', 'string', 'max:20'],
             'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'image', 'max:2048'],
         ];
     }
 }

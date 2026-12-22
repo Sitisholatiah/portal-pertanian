@@ -9,7 +9,7 @@ class StudyProgram extends Model
 {
     use ContentModel;
 
-    protected $fillable = ['name', 'slug', 'degree', 'head', 'accreditation', 'description'];
+    protected $fillable = ['name', 'slug', 'degree', 'head', 'accreditation', 'description', 'image'];
 
     protected function slugSource(): string
     {
