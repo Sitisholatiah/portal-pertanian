@@ -5,7 +5,7 @@
 | Project | No. 8 — Institut pertanian |
 | Modul khusus | **Katalog komoditas kebun percobaan** (tabel `commodities`) |
 | Stack | Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (lokal) → PostgreSQL Supabase, Vercel |
-| Versi / tanggal | 1.0 / 21 Desember 2026 |
+| Versi / tanggal | 1.1 / 22 Desember 2026 |
 
 ## 1. Latar belakang dan tujuan
 Institut pertanian membutuhkan portal resmi untuk menyampaikan profil, berita, dan pengumuman, sekaligus memamerkan hasil kebun percobaan yang selama ini hanya terdata di lembar kerja internal. Tujuan: (1) satu sumber informasi publik yang rapi dan responsif, (2) pengelolaan konten oleh staf tanpa bantuan developer, (3) katalog komoditas kebun percobaan yang dapat dicari dan disaring oleh calon mahasiswa, petani mitra, dan peneliti.
@@ -25,7 +25,7 @@ Institut pertanian membutuhkan portal resmi untuk menyampaikan profil, berita, d
 | P3 | Visi & misi | Halaman `/tentang`; ringkasan visi di beranda |
 | P4 | Berita | Daftar berpaginasi (9/halaman) dan detail berslug |
 | P5 | Pengumuman | Daftar berpaginasi, detail berslug, 5 terbaru di beranda |
-| P6 | Program studi | Daftar program (jenjang, ketua, akreditasi) |
+| P6 | Program studi | Daftar program (jenjang, ketua, akreditasi, foto) |
 | P7 | Fasilitas | Daftar fasilitas dengan foto |
 | P8 | Footer | Alamat, telepon, email, tautan cepat, login admin |
 | **P9** | **Katalog komoditas kebun percobaan (modul khusus)** | Grid kartu; **pencarian** nama/nama latin; **filter kategori** (Pangan, Hortikultura, Perkebunan, Rempah & Obat) dan **status** (Persiapan Lahan, Masa Tanam, Siap Panen, Sudah Panen); paginasi 9/halaman; halaman detail (nama latin, petak, tanggal tanam, perkiraan panen, hasil ton/ha, deskripsi, foto, komoditas sekategori). Hanya yang `is_published` tampil |
@@ -37,7 +37,7 @@ Institut pertanian membutuhkan portal resmi untuk menyampaikan profil, berita, d
 | A2 | Dashboard ringkasan jumlah data | ✔ | ✔ |
 | A3 | CRUD Berita & Pengumuman (+ unggah gambar) | ✔ | ✔ |
 | **A4** | **CRUD Komoditas (+ foto, status, kategori, publikasi)** | ✔ | ✔ |
-| A5 | CRUD Program Studi | ✔ | ✘ 403 |
+| A5 | CRUD Program Studi (+ foto) | ✔ | ✘ 403 |
 | A6 | CRUD Fasilitas (+ foto) | ✔ | ✘ 403 |
 | A7 | Pengaturan situs (hero, sambutan, visi-misi, kontak) | ✔ | ✘ 403 |
 | A8 | CRUD Pengguna & penetapan role | ✔ | ✘ 403 |
@@ -49,7 +49,7 @@ Semua daftar admin: pencarian sederhana + paginasi 10 baris.
 |---|---|
 | `users` | id, name, email, password, **role** (`admin`/`editor`) |
 | `posts` | id, type (`berita`/`pengumuman`), title, **slug unik**, excerpt, body, image, published_at, user_id |
-| `study_programs` | id, name, **slug unik**, degree, head, accreditation, description |
+| `study_programs` | id, name, **slug unik**, degree, head, accreditation, description, image |
 | `facilities` | id, name, **slug unik**, description, image |
 | **`commodities`** | id, name, **slug unik**, latin_name, category, plot, status, planting_date, harvest_date, yield_per_ha, description, image, is_published |
 | `settings` | id, key (unik), value |
