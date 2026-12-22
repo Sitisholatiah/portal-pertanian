@@ -11,3 +11,8 @@ Tugas:
 6. **Seeder**: akun `admin@ipbl.test` dan `editor@ipbl.test`, pengaturan situs, 4 program studi, 4 fasilitas, 9 komoditas, 6 berita/pengumuman.
 7. **Test** (`tests/Feature/PortalTest.php`, ≥ 5): beranda, katalog + filter + pencarian, slug unik, tamu → login, **editor 403 di `/admin/users`**, editor boleh CRUD komoditas, validasi menolak data salah, login benar/salah.
 Kriteria: `php artisan migrate:fresh --seed` dan `php artisan test` sukses.
+
+## Modul khusus: Katalog Komoditas Kebun Percobaan
+- Publik `/komoditas`: pencarian nama/nama latin, filter kategori dan status, paginasi 9, detail berslug.
+- Admin `/admin/commodities`: CRUD untuk admin dan editor, unggah foto, atur publikasi.
+- Hanya data `is_published` yang tampil di publik.
