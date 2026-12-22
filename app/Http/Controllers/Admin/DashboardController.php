@@ -19,6 +19,7 @@ class DashboardController extends Controller
                 'Program Studi' => StudyProgram::count(),
                 'Pengguna' => User::count(),
             ],
+            'recentCommodities' => Commodity::published()->latest('id')->take(4)->get(),
         ]);
     }
 }

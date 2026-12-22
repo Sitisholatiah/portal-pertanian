@@ -14,7 +14,7 @@ class Commodity extends Model
     protected $casts = ['planting_date' => 'date', 'harvest_date' => 'date', 'is_published' => 'boolean'];
 
     public const CATEGORIES = ['Pangan' => 'Pangan', 'Hortikultura' => 'Hortikultura', 'Perkebunan' => 'Perkebunan', 'Rempah & Obat' => 'Rempah & Obat'];
-    public const STATUSES = ['Persiapan Lahan' => 'Persiapan Lahan', 'Masa Tanam' => 'Masa Tanam', 'Siap Panen' => 'Siap Panen', 'Sudah Panen' => 'Sudah Panen'];
+    public const STATUSES = ['Persiapan Lahan' => 'Persiapan Lahan', 'Masa Tanam' => 'Masa Tanam', 'Perawatan' => 'Perawatan', 'Siap Panen' => 'Siap Panen', 'Sudah Panen' => 'Sudah Panen', 'Penelitian Aktif' => 'Penelitian Aktif'];
 
     public function scopePublished($q)
     {

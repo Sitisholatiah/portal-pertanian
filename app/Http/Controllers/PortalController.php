@@ -13,12 +13,20 @@ class PortalController extends Controller
 {
     public function home()
     {
+        $featuredCommodities = ['Padi Siam Unus', 'Jeruk Banjar', 'Nanas Tamban', 'Karet Klon PB 260'];
+        $featuredFacilities = ['Laboratorium Agronomi', 'Smart Greenhouse', 'Kebun Percobaan 12 Ha', 'Perpustakaan & Arsip Riset'];
+        $featuredPrograms = ['Budidaya Tanaman Perkebunan', 'Agronomi Lahan Basah', 'Agribisnis Tropis', 'Teknologi Hasil Pertanian'];
+
+        $byFeatured = function ($items, array $names) {
+            return $items->sortBy(fn ($item) => array_search($item->name, $names, true) === false ? PHP_INT_MAX : array_search($item->name, $names, true))->values();
+        };
+
         return view('portal.home', [
             'news' => Post::published()->where('type', 'berita')->latest('published_at')->take(3)->get(),
-            'announcements' => Post::published()->where('type', 'pengumuman')->latest('published_at')->take(5)->get(),
-            'commodities' => Commodity::published()->latest('id')->take(4)->get(),
-            'programs' => StudyProgram::orderBy('name')->get(),
-            'facilities' => Facility::orderBy('name')->take(4)->get(),
+            'announcements' => Post::published()->where('type', 'pengumuman')->latest('published_at')->take(4)->get(),
+            'commodities' => $byFeatured(Commodity::published()->get(), $featuredCommodities)->take(4),
+            'programs' => $byFeatured(StudyProgram::orderBy('name')->get(), $featuredPrograms)->take(4),
+            'facilities' => $byFeatured(Facility::orderBy('name')->get(), $featuredFacilities)->take(4),
         ]);
     }
 
@@ -57,7 +65,10 @@ class PortalController extends Controller
     /** Modul khusus: katalog komoditas kebun percobaan (cari + filter kategori/status). */
     public function commodities(Request $request)
     {
-        $q = Commodity::published()->orderBy('name');
+        $featured = ['Padi Siam Unus', 'Jeruk Banjar', 'Nanas Tamban', 'Karet Klon PB 260', 'Cabai Rawit Hiyung', 'Kelapa Dalam Banua'];
+        $cases = implode(' ', array_map(fn ($i) => "WHEN ? THEN {$i}", array_keys($featured)));
+
+        $q = Commodity::published()->orderByRaw("CASE name {$cases} ELSE ".count($featured)." END", $featured)->orderBy('name');
 
         if ($s = trim((string) $request->query('q'))) {
             $q->where(function ($w) use ($s) {
@@ -72,16 +83,23 @@ class PortalController extends Controller
             $q->where('status', $request->query('status'));
         }
 
-        return view('portal.commodities', ['commodities' => $q->paginate(9)->withQueryString()]);
+        return view('portal.commodities', ['commodities' => $q->paginate(6)->withQueryString()]);
     }
 
     public function commodity(Commodity $commodity)
     {
         abort_unless($commodity->is_published, 404);
 
+        $featured = ['Cabai Rawit Hiyung', 'Nanas Tamban', 'Jeruk Banjar'];
+        $all = Commodity::published()->whereKeyNot($commodity->id)->get();
+        $related = collect($featured)->map(fn ($name) => $all->firstWhere('name', $name))->filter();
+        if ($related->count() < 3) {
+            $related = $related->concat($all->where('category', $commodity->category)->diff($related))->take(3);
+        }
+
         return view('portal.commodity', [
             'commodity' => $commodity,
-            'related' => Commodity::published()->where('category', $commodity->category)->whereKeyNot($commodity->id)->take(3)->get(),
+            'related' => $related->values(),
         ]);
     }
 }

@@ -4,41 +4,80 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', $s['site_name'] ?? 'Institut Pertanian')</title>
+    <title>@yield('title', ($s['site_name'] ?? 'Institut Pertanian'))</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak]{display:none !important}</style>
 </head>
-<body class="bg-white font-sans text-slate-800 antialiased">
-@php($nav = ['home' => 'Beranda', 'about' => 'Tentang', 'news.index' => 'Berita', 'announcements.index' => 'Pengumuman', 'programs.index' => 'Program Studi', 'facilities.index' => 'Fasilitas', 'commodities.index' => 'Komoditas Kebun'])
-<header x-data="{ open: false }" class="sticky top-0 z-30 border-b border-leaf-100 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="{{ route('home') }}" class="font-serif text-lg font-bold text-leaf-700">🌱 {{ $s['site_name'] ?? 'Institut Pertanian' }}</a>
-        <button @click="open = !open" class="rounded p-2 text-leaf-700 lg:hidden" aria-label="Menu">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <nav class="hidden items-center gap-1 lg:flex">
-            @foreach ($nav as $r => $label)
-                <a href="{{ route($r) }}" class="rounded-full px-3 py-1.5 text-sm font-medium {{ request()->routeIs(str_replace('.index', '.*', $r)) ? 'bg-leaf-100 text-leaf-700' : 'text-slate-600 hover:bg-leaf-50' }}">{{ $label }}</a>
+<body class="flex min-h-screen flex-col bg-surface-tint font-body text-on-surface antialiased">
+@php($nav = [
+    'home' => ['Beranda', 'home'],
+    'about' => ['Tentang', 'about'],
+    'news.index' => ['Berita', 'news.*'],
+    'announcements.index' => ['Pengumuman', 'announcements.*'],
+    'programs.index' => ['Program Studi', 'programs.*'],
+    'facilities.index' => ['Fasilitas', 'facilities.*'],
+    'commodities.index' => ['Komoditas Kebun', 'commodities.*'],
+])
+<header x-data="{ open: false }" class="sticky top-0 z-30 border-b border-outline-variant bg-surface shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-lg px-gutter-md py-3 lg:px-gutter-lg lg:py-gutter-md">
+        <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-gutter-sm shrink-0">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-primary text-on-primary">
+                @include('partials.icon', ['name' => 'eco', 'class' => 'h-6 w-6'])
+            </div>
+            <div class="flex min-w-0 flex-col">
+                <span class="font-headline text-title-md leading-tight text-on-surface truncate">{{ $s['site_name'] ?? 'Institut Pertanian Banua Lestari' }}</span>
+                <span class="font-body text-label-sm text-on-surface-variant">Kalimantan Selatan</span>
+            </div>
+        </a>
+        <nav aria-label="Navigasi Utama" class="hidden items-center gap-gutter-lg lg:flex">
+            @foreach ($nav as $r => [$label, $pattern])
+                <a href="{{ route($r) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif class="py-1 font-label text-label-lg transition-colors duration-state-change ease-state-change {{ request()->routeIs($pattern) ? 'border-b-2 border-primary text-primary' : 'text-on-surface-variant hover:text-primary' }}">{{ $label }}</a>
             @endforeach
         </nav>
+        <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Buka menu navigasi" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary-container lg:hidden">
+            @include('partials.icon', ['name' => 'menu', 'class' => 'h-5 w-5'])
+        </button>
     </div>
-    <nav x-show="open" x-cloak class="border-t border-leaf-100 px-4 pb-3 lg:hidden">
-        @foreach ($nav as $r => $label)
-            <a href="{{ route($r) }}" class="block rounded px-2 py-2 text-sm font-medium text-slate-700 hover:bg-leaf-50">{{ $label }}</a>
+    <nav x-show="open" x-cloak aria-label="Menu Mobile" class="flex flex-col gap-gutter-xs border-t border-outline-variant bg-surface px-gutter-md py-gutter-md lg:hidden">
+        @foreach ($nav as $r => [$label, $pattern])
+            <a href="{{ route($r) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif class="rounded px-3 py-2 font-label text-label-lg {{ request()->routeIs($pattern) ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low' }}">{{ $label }}</a>
         @endforeach
     </nav>
 </header>
-<main>@yield('content')</main>
-<footer class="mt-16 bg-leaf-900 text-leaf-100">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
-        <div><p class="font-serif text-lg font-bold">{{ $s['site_name'] ?? '' }}</p><p class="mt-2 text-sm text-leaf-200">{{ $s['hero_subtitle'] ?? '' }}</p></div>
-        <div class="text-sm"><p class="font-semibold">Kontak</p><p class="mt-2">{{ $s['address'] ?? '' }}</p><p>{{ $s['phone'] ?? '' }}</p><p>{{ $s['email'] ?? '' }}</p></div>
-        <div class="text-sm"><p class="font-semibold">Tautan</p>
-            <ul class="mt-2 space-y-1"><li><a class="hover:underline" href="{{ route('commodities.index') }}">Katalog Komoditas</a></li><li><a class="hover:underline" href="{{ route('programs.index') }}">Program Studi</a></li><li><a class="hover:underline" href="{{ route('login') }}">Login Admin</a></li></ul></div>
+<main class="flex-1">@yield('content')</main>
+<footer class="bg-hijau-hutan pt-section-sm pb-gutter-xl text-on-primary">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-xl border-b border-secondary px-gutter-md pb-gutter-xl lg:grid-cols-12 lg:px-gutter-lg">
+        <div class="flex flex-col gap-gutter-md lg:col-span-5">
+            <div class="flex items-center gap-gutter-sm">
+                <div class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary">
+                    @include('partials.icon', ['name' => 'eco', 'class' => 'h-5 w-5'])
+                </div>
+                <span class="font-headline text-title-lg text-on-primary">{{ $s['site_name'] ?? 'Institut Pertanian Banua Lestari' }}</span>
+            </div>
+            <p class="max-w-prose font-body text-body-md text-primary-container">{{ $s['hero_subtitle'] ?? 'Kampus pertanian terpadu yang berdedikasi pada pengembangan ilmu agronomi lahan basah, hortikultura tropis, dan pemberdayaan petani di Kalimantan Selatan.' }}</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm lg:col-span-4">
+            <h3 class="font-title text-title-md text-on-primary">Alamat &amp; Kontak</h3>
+            <p class="font-body text-body-sm text-primary-container">{{ $s['address'] ?? '' }}</p>
+            <p class="font-body text-body-sm text-primary-container">Telepon: {{ $s['phone'] ?? '' }} · Email: {{ $s['email'] ?? '' }}</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm lg:col-span-3">
+            <h3 class="font-title text-title-md text-on-primary">Tautan Cepat</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+                <li><a class="font-body text-body-sm text-primary-container transition-colors duration-state-change hover:text-accent" href="{{ route('commodities.index') }}">Komoditas Kebun Percobaan</a></li>
+                <li><a class="font-body text-body-sm text-primary-container transition-colors duration-state-change hover:text-accent" href="{{ route('programs.index') }}">Program Studi D3 &amp; S1</a></li>
+                <li><a class="font-body text-body-sm text-primary-container transition-colors duration-state-change hover:text-accent" href="{{ route('facilities.index') }}">Fasilitas Kampus</a></li>
+                <li><a class="font-body text-body-sm text-primary-container transition-colors duration-state-change hover:text-accent" href="{{ route('news.index') }}">Berita &amp; Pengumuman</a></li>
+                <li><a class="font-body text-body-sm text-primary-container transition-colors duration-state-change hover:text-accent" href="{{ route('login') }}">Portal Admin</a></li>
+            </ul>
+        </div>
     </div>
-    <p class="border-t border-white/10 py-4 text-center text-xs text-leaf-200">© {{ date('Y') }} {{ $s['site_name'] ?? '' }}. Hak cipta dilindungi.</p>
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-sm px-gutter-md pt-gutter-lg lg:px-gutter-lg">
+        <span class="font-body text-body-sm text-primary-container">© {{ date('Y') }} {{ $s['site_name'] ?? '' }}. Hak cipta dilindungi.</span>
+        <span class="font-body text-body-sm text-primary-container">Banjarbaru, Kalimantan Selatan</span>
+    </div>
 </footer>
 </body>
 </html>

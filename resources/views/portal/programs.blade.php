@@ -1,18 +1,45 @@
 @extends('layouts.app')
 @section('title', 'Program Studi')
 @section('content')
-<div class="mx-auto max-w-6xl px-4 py-12">
-    <h1 class="font-serif text-3xl font-bold text-leaf-900">Program Studi</h1>
-    <div class="mt-8 grid gap-5 md:grid-cols-2">
+@php
+    $degrees = [
+        'Budidaya Tanaman Perkebunan' => 'A.Md.P.',
+        'Teknologi Hasil Pertanian' => 'S.T.P.',
+    ];
+@endphp
+<div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-md py-section-sm lg:px-gutter-lg">
+    <section class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-primary">Pendidikan Tinggi Pertanian</span>
+        <h1 class="font-display text-display-lg-mobile text-on-surface lg:text-display-lg">Program Studi D3 &amp; S1</h1>
+        <p class="max-w-prose font-body text-body-lg text-on-surface-variant">Kurikulum berbasis praktik lapangan di kebun percobaan dan riset terapan untuk menyiapkan lulusan siap kerja di sektor agronomi dan agribisnis modern.</p>
+    </section>
+
+    <section class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
         @foreach ($programs as $p)
-            <div class="overflow-hidden rounded-2xl border border-leaf-100 bg-white shadow-sm">
-                @include('partials.thumb', ['model' => $p, 'alt' => $p->name, 'icon' => '🎓'])
-                <div class="p-6"><span class="rounded-full bg-leaf-100 px-2 py-0.5 text-xs font-bold text-leaf-700">{{ $p->degree }}</span>
-                    <h2 class="mt-2 text-lg font-semibold">{{ $p->name }}</h2><p class="mt-1 text-sm text-slate-600">{{ $p->description }}</p>
-                    <p class="mt-3 text-xs text-slate-500">Ketua: {{ $p->head ?? '-' }} · Akreditasi {{ $p->accreditation ?? '-' }}</p></div>
-            </div>
+            @php
+                $parts = explode('||', $p->description ?? '');
+                $long = $parts[1] ?? $parts[0] ?? '';
+                $semesters = $p->degree === 'D3' ? '6 Semester' : '8 Semester';
+                $gelar = $degrees[$p->name] ?? ($p->degree === 'D3' ? 'A.Md.P.' : 'S.P.');
+                $degreeBadge = $p->degree === 'D3' ? 'Diploma 3 (Vokasi)' : 'Sarjana (S1)';
+            @endphp
+            <article id="prodi-{{ $p->slug }}" class="flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface p-gutter-xl shadow-sm">
+                <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="rounded-full {{ $p->degree === 'D3' ? 'bg-primary-container text-on-primary-container' : 'bg-accent-container text-on-accent-container' }} px-3 py-1 font-label text-label-md">{{ $degreeBadge }}</span>
+                        <span class="font-label text-label-sm text-on-surface-variant">Akreditasi {{ $p->accreditation ?? '-' }} · {{ $semesters }}</span>
+                    </div>
+                    <h2 class="font-headline text-headline-md text-on-surface">{{ $p->name }}</h2>
+                    <p class="font-body text-body-md text-pretty text-on-surface-variant">{{ $long }}</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
+                    <span class="font-body text-body-sm text-on-surface-variant">Gelar: {{ $gelar }}</span>
+                    <a href="#prodi-{{ $p->slug }}" class="font-label text-label-lg text-primary hover:text-primary-hover">Lihat Kurikulum →</a>
+                </div>
+            </article>
         @endforeach
-    </div>
-    <div class="mt-8">{{ $programs->links() }}</div>
+    </section>
+
+    <div class="flex justify-center">{{ $programs->links() }}</div>
 </div>
 @endsection
