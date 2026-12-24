@@ -185,6 +185,8 @@ class DatabaseSeeder extends Seeder
             ], $legacyEx ? ['excerpt' => $legacyEx] : []);
             $this->attachSeedImage($post, $img);
         }
+
+        $this->call(StudyProgramCurriculumSeeder::class);
     }
 
     private function renameSeeded(string $class, array $map, string $column = 'name'): void
