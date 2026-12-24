@@ -23,7 +23,7 @@
                 $gelar = $degrees[$p->name] ?? ($p->degree === 'D3' ? 'A.Md.P.' : 'S.P.');
                 $degreeBadge = $p->degree === 'D3' ? 'Diploma 3 (Vokasi)' : 'Sarjana (S1)';
             @endphp
-            <article id="prodi-{{ $p->slug }}" class="flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface p-gutter-xl shadow-sm">
+            <article id="prodi-{{ $p->slug }}" x-data="{ open: false, curriculum: @js(nl2br(e($p->curriculum ?? ''))) }" class="flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface p-gutter-xl shadow-sm">
                 <div class="flex flex-col gap-gutter-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="rounded-full {{ $p->degree === 'D3' ? 'bg-primary-container text-on-primary-container' : 'bg-accent-container text-on-accent-container' }} px-3 py-1 font-label text-label-md">{{ $degreeBadge }}</span>
@@ -34,8 +34,18 @@
                 </div>
                 <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
                     <span class="font-body text-body-sm text-on-surface-variant">Gelar: {{ $gelar }}</span>
-                    <a href="#prodi-{{ $p->slug }}" class="font-label text-label-lg text-primary hover:text-primary-hover">Lihat Kurikulum →</a>
+                    @if (filled($p->curriculum))
+                        <button type="button" @click="open = !open" :aria-expanded="open" aria-controls="kurikulum-{{ $p->slug }}" class="font-label text-label-lg text-primary hover:text-primary-hover">
+                            <span x-text="open ? 'Tutup Kurikulum ↑' : 'Lihat Kurikulum →'">Lihat Kurikulum →</span>
+                        </button>
+                    @endif
                 </div>
+                @if (filled($p->curriculum))
+                    <div id="kurikulum-{{ $p->slug }}" x-show="open" x-cloak class="rounded border border-outline-variant bg-surface-container-low p-gutter-md">
+                        <h3 class="font-label text-label-md text-primary">Kurikulum</h3>
+                        <div x-html="curriculum" class="mt-2 font-body text-body-sm text-pretty text-on-surface-variant"></div>
+                    </div>
+                @endif
             </article>
         @endforeach
     </section>
