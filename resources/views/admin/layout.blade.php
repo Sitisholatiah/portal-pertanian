@@ -50,15 +50,12 @@
         </nav>
     </div>
 
-    <div class="flex items-center justify-between border-t border-secondary pt-gutter-md">
-        <div class="flex min-w-0 flex-col">
-            <span class="truncate font-label text-label-md text-on-primary">{{ auth()->user()->name }}</span>
-            <span class="font-body text-label-sm text-primary-container">{{ ucfirst(auth()->user()->role) }}</span>
-        </div>
+    <div class="border-t border-secondary pt-gutter-md">
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" aria-label="Keluar" class="text-primary-container hover:text-accent">
-                @include('partials.icon', ['name' => 'logout', 'class' => 'h-5 w-5'])
+            <button type="submit" class="flex items-center gap-gutter-sm font-label text-label-md text-primary-container hover:text-accent">
+                @include('partials.icon', ['name' => 'logout', 'class' => 'h-5 w-5 shrink-0'])
+                <span>Logout</span>
             </button>
         </form>
     </div>
@@ -98,15 +95,12 @@
         </nav>
     </div>
 
-    <div class="flex items-center justify-between border-t border-secondary pt-gutter-md">
-        <div class="flex min-w-0 flex-col">
-            <span class="truncate font-label text-label-md text-on-primary">{{ auth()->user()->name }}</span>
-            <span class="font-body text-label-sm text-primary-container">{{ ucfirst(auth()->user()->role) }}</span>
-        </div>
+    <div class="border-t border-secondary pt-gutter-md">
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" aria-label="Keluar" class="text-primary-container hover:text-accent">
-                @include('partials.icon', ['name' => 'logout', 'class' => 'h-5 w-5'])
+            <button type="submit" class="flex items-center gap-gutter-sm font-label text-label-md text-primary-container hover:text-accent">
+                @include('partials.icon', ['name' => 'logout', 'class' => 'h-5 w-5 shrink-0'])
+                <span>Logout</span>
             </button>
         </form>
     </div>
