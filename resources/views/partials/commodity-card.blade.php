@@ -32,14 +32,14 @@
                 @include('partials.icon', ['name' => 'grid_on', 'class' => 'h-4 w-4 shrink-0'])
                 <span class="font-body text-body-sm">{{ $plot }}</span>
             </div>
-            <a href="{{ route('commodities.show', $commodity) }}" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded border border-outline-variant bg-surface-container-low px-4 py-2.5 text-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container md:hidden">
+            <a href="{{ route('commodities.show', $commodity->slug) }}" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded border border-outline-variant bg-surface-container-low px-4 py-2.5 text-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container md:hidden">
                 <span class="font-label text-label-lg">Lihat Detail</span>
                 @include('partials.icon', ['name' => 'arrow_forward', 'class' => 'h-[18px] w-[18px]'])
             </a>
         </div>
     </div>
     <footer class="hidden px-gutter-lg pb-gutter-lg pt-2 md:block">
-        <a href="{{ route('commodities.show', $commodity) }}" class="inline-flex w-full items-center justify-center gap-2 rounded border border-outline-variant bg-surface-container-low px-4 py-2.5 text-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+        <a href="{{ route('commodities.show', $commodity->slug) }}" class="inline-flex w-full items-center justify-center gap-2 rounded border border-outline-variant bg-surface-container-low px-4 py-2.5 text-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container">
             <span class="font-label text-label-lg">Lihat Detail</span>
             @include('partials.icon', ['name' => 'arrow_forward', 'class' => 'h-[18px] w-[18px]'])
         </a>

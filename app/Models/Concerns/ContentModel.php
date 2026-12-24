@@ -28,11 +28,6 @@ trait ContentModel
         });
     }
 
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
-    }
-
     public function getImageUrlAttribute(): ?string
     {
         return $this->image ? Storage::disk(config('filesystems.default'))->url($this->image) : null;

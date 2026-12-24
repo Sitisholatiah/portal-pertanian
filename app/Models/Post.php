@@ -18,6 +18,11 @@ class Post extends Model
         return $q->where('published_at', '<=', now());
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function author()
     {
         return $this->belongsTo(User::class, 'user_id');
