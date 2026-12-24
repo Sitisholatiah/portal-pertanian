@@ -7,6 +7,63 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+# Portal Institut Pertanian Banua Lestari
+
+Portal resmi institut pertanian dengan **katalog komoditas kebun percobaan** sebagai modul khusus.
+UAS Praktik Web, Project No. 8 (Institut pertanian).
+
+- **Versi online:** https://ISI-URL-VERCEL.vercel.app
+- **Stack:** Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (lokal), PostgreSQL Supabase dan Vercel (online)
+
+## ERD
+
+![ERD](docs/erd.png)
+
+Satu pengguna dapat menulis banyak berita/pengumuman (`posts.user_id`). Tabel `commodities` adalah modul khusus.
+
+## Fitur
+
+**Publik:** hero, sambutan, visi-misi, berita, pengumuman, program studi, fasilitas, footer, dan **katalog komoditas** (cari, filter kategori dan status, paginasi, halaman detail).
+
+**Admin (`/login`):**
+- **Admin:** semua modul, termasuk program studi, fasilitas, pengaturan situs, dan pengguna.
+- **Editor:** hanya berita/pengumuman dan komoditas. Akses ke modul lain ditolak (403).
+
+## Dokumen
+
+| Berkas | Isi |
+|---|---|
+| `docs/PRD.md` | Product Requirements Document |
+| `docs/prompt-desain.md` | Prompt desain (Google Stitch) |
+| `docs/prompt-frontend.md` | Prompt frontend |
+| `docs/prompt-backend.md` | Prompt backend |
+| `docs/erd.png` | Diagram ERD |
+| `AGENTS.md` | Aturan untuk agen AI |
+| `libraries.txt` | Daftar pustaka |
+
+## Menjalankan di lokal
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
+
+Atur database MySQL di `.env` (`DB_CONNECTION=mysql`, `DB_DATABASE=ipbl`, `FILESYSTEM_DISK=public`), lalu:
+
+```bash
+php artisan storage:link
+php artisan migrate:fresh --seed
+php artisan test
+npm run dev
+php artisan serve
+```
+
+Akun uji dikirim terpisah kepada dosen.
+
+---
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
