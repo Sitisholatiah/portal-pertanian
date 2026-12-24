@@ -35,6 +35,12 @@
             @foreach ($nav as $r => [$label, $pattern])
                 <a href="{{ route($r) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif class="py-1 font-label text-label-lg transition-colors duration-state-change ease-state-change {{ request()->routeIs($pattern) ? 'border-b-2 border-primary text-primary' : 'text-on-surface-variant hover:text-primary' }}">{{ $label }}</a>
             @endforeach
+            @guest
+                <a href="{{ route('login') }}" class="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 py-2 font-label text-label-sm text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">Login Admin</a>
+            @endguest
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 py-2 font-label text-label-sm text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">Dashboard</a>
+            @endauth
         </nav>
         <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Buka menu navigasi" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary-container lg:hidden">
             @include('partials.icon', ['name' => 'menu', 'class' => 'h-5 w-5'])
@@ -44,6 +50,12 @@
         @foreach ($nav as $r => [$label, $pattern])
             <a href="{{ route($r) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif class="rounded px-3 py-2 font-label text-label-lg {{ request()->routeIs($pattern) ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low' }}">{{ $label }}</a>
         @endforeach
+        @guest
+            <a href="{{ route('login') }}" class="inline-flex self-start items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 py-2 font-label text-label-sm text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">Login Admin</a>
+        @endguest
+        @auth
+            <a href="{{ route('admin.dashboard') }}" class="inline-flex self-start items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 py-2 font-label text-label-sm text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">Dashboard</a>
+        @endauth
     </nav>
 </header>
 <main class="flex-1">@yield('content')</main>
