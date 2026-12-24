@@ -27,7 +27,7 @@ Institut pertanian membutuhkan portal resmi untuk menyampaikan profil, berita, d
 | P5 | Pengumuman | Daftar berpaginasi, detail berslug, 5 terbaru di beranda |
 | P6 | Program studi | Daftar program (jenjang, ketua, akreditasi, foto) |
 | P7 | Fasilitas | Daftar fasilitas dengan foto |
-| P8 | Footer | Alamat, telepon, email, tautan cepat, login admin |
+| P8 | Footer dan header berisi tautan login admin | Header: tombol "Login Admin" di kanan menu "Komoditas Kebun" (juga di menu mobile); berubah menjadi "Dashboard" jika sudah login. Footer: tautan login admin |
 | **P9** | **Katalog komoditas kebun percobaan (modul khusus)** | Grid kartu; **pencarian** nama/nama latin; **filter kategori** (Pangan, Hortikultura, Perkebunan, Rempah & Obat) dan **status** (Persiapan Lahan, Masa Tanam, Siap Panen, Sudah Panen); paginasi 9/halaman; halaman detail (nama latin, petak, tanggal tanam, perkiraan panen, hasil ton/ha, deskripsi, foto, komoditas sekategori). Hanya yang `is_published` tampil |
 
 ## 4. Fitur admin
